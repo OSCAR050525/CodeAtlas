@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "repository": "pmndrs/zustand",
+  "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+  "created_at": "2026-11-23T13:58:02.508Z",
+  "ground_truth": "Source-based review by Codex of hash-verified source-reference.json, completed before Agent evaluation. Expected points are not derived from Agent answers. Pending independent human review; Graph edges are not ground truth.",
+  "pass_rule": "All expected_points covered; required_evidence covers relevant source lines; no material unsupported factual claim. Negative-location case accepts honest bounded no-result; partial coverage is FAIL with notes. Tool failure alone does not imply answer failure.",
+  "questions": [
+    {
+      "id": "Z01",
+      "category": "repository",
+      "question": "结合当前 Graph，概括 Zustand 的入口、独立状态核心与 React 绑定；请读取 src/index.ts、src/vanilla.ts 和 src/react.ts 核实，并区分源码事实与 Graph 推断。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/index.ts",
+        "src/vanilla.ts",
+        "src/react.ts"
+      ],
+      "expected_points": [
+        "index 重导出 vanilla/react",
+        "vanilla 独立实现 store，无 React import",
+        "react create 组合 createStore 与 useStore"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/index.ts",
+          "start_line": 1,
+          "end_line": 2,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 60,
+          "end_line": 100,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 26,
+          "end_line": 60,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z02",
+      "category": "repository",
+      "question": "当前选中 Module 包含哪些 Graph 节点？这些分组是否证明了真实调用关系？请核对其主要入口文件。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/index.ts",
+        "src/react.ts",
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "按当前 Graph groupId 列出成员，不将 membership 当调用",
+        "至少读取一个相关入口，明确 Graph 未经静态验证"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/index.ts",
+          "start_line": 1,
+          "end_line": 2,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Module composition evaluated against captured graph membership, never as static dependency truth.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z03",
+      "category": "repository",
+      "question": "Zustand 核心能否在不依赖 React 的情况下使用？入口和证据在哪里？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts",
+        "src/react.ts"
+      ],
+      "expected_points": [
+        "vanilla 提供 createStore",
+        "React 只在绑定层导入",
+        "不因 package 描述断言所有功能依赖 React"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 9,
+          "end_line": 14,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 60,
+          "end_line": 100,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 1,
+          "end_line": 9,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z04",
+      "category": "repository",
+      "question": "src/middleware.ts 是实现文件还是导出入口？它暴露哪些能力？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/middleware.ts"
+      ],
+      "expected_points": [
+        "barrel 重导出 redux/devtools/subscribeWithSelector/combine/persist/ssrSafe",
+        "不能认为此文件包含所有实现",
+        "immer 独立入口不在此 barrel"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/middleware.ts",
+          "start_line": 1,
+          "end_line": 17,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z05",
+      "category": "file",
+      "question": "当前选中 File 的职责是什么？请定位并读取 src/vanilla.ts，列出其公开 API、初始化和监听器机制。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "StoreApi 包含 setState/getState/getInitialState/subscribe",
+        "createState(setState,getState,api) 初始化",
+        "Set 保存监听器，subscribe 返回删除函数"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 9,
+          "end_line": 14,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 60,
+          "end_line": 100,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z06",
+      "category": "file",
+      "question": "src/react.ts 如何把 store 接入 React？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/react.ts"
+      ],
+      "expected_points": [
+        "useStore 使用 useSyncExternalStore",
+        "当前快照来自 selector(api.getState())，初始快照来自 getInitialState",
+        "createImpl 绑定 useStore 并 Object.assign API"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/react.ts",
+          "start_line": 26,
+          "end_line": 36,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 53,
+          "end_line": 64,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z07",
+      "category": "file",
+      "question": "src/traditional.ts 与 src/react.ts 的订阅选择有什么不同？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/traditional.ts",
+        "src/react.ts"
+      ],
+      "expected_points": [
+        "traditional 使用 useSyncExternalStoreWithSelector 和 equalityFn",
+        "react 使用 React.useSyncExternalStore，不接受 equalityFn 参数",
+        "两者复用 vanilla createStore"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/traditional.ts",
+          "start_line": 31,
+          "end_line": 44,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/traditional.ts",
+          "start_line": 66,
+          "end_line": 79,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 26,
+          "end_line": 36,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z08",
+      "category": "file",
+      "question": "src/shallow.ts 是否实现了浅比较算法？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/shallow.ts",
+        "src/vanilla/shallow.ts",
+        "src/react/shallow.ts"
+      ],
+      "expected_points": [
+        "src/shallow.ts 只重导出 shallow/useShallow",
+        "算法在 vanilla/shallow，hook 在 react/shallow",
+        "不把 barrel 当算法实现"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/shallow.ts",
+          "start_line": 1,
+          "end_line": 2,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla/shallow.ts",
+          "start_line": 48,
+          "end_line": 73,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react/shallow.ts",
+          "start_line": 4,
+          "end_line": 11,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z09",
+      "category": "function",
+      "question": "解释 src/vanilla.ts 的 setState：函数更新、Object.is、replace 与合并分别如何工作？请搜索定位后读取实现。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "partial 为函数时使用当前 state 求 nextState",
+        "Object.is 相同时不通知",
+        "replace 显式值优先，否则非对象/null 替换，其余浅合并",
+        "通知监听器新旧 state"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 66,
+          "end_line": 80,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z10",
+      "category": "function",
+      "question": "接着上一个问题：subscribe 怎样取消监听？监听回调抛异常时这里会捕获吗？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "subscribe 返回 listeners.delete(listener)",
+        "forEach 调用周围无 try/catch，不能保证异常隔离",
+        "只判断已读实现，不编造错误处理层"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 79,
+          "end_line": 92,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": "Z09"
+    },
+    {
+      "id": "Z11",
+      "category": "function",
+      "question": "useShallow 为什么在两次 selector 结果浅相等时返回旧值？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/react/shallow.ts",
+        "src/vanilla/shallow.ts"
+      ],
+      "expected_points": [
+        "useRef 缓存 prev",
+        "调用 selector 后用 shallow 比较",
+        "相等返回旧引用，否则更新 prev；不等同深比较"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/react/shallow.ts",
+          "start_line": 1,
+          "end_line": 11,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z12",
+      "category": "function",
+      "question": "shallow 如何处理 Object.is、原型不同、Map 和有序 iterable？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla/shallow.ts"
+      ],
+      "expected_points": [
+        "Object.is 先短路",
+        "非对象/null/原型不同 false",
+        "有 entries 的 iterable 按 entry map 比较",
+        "其他 iterable 按顺序 Object.is 比较"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla/shallow.ts",
+          "start_line": 12,
+          "end_line": 45,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla/shallow.ts",
+          "start_line": 48,
+          "end_line": 73,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z13",
+      "category": "function",
+      "question": "subscribeWithSelector 的 fireImmediately 和 equalityFn 默认行为是什么？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/middleware/subscribeWithSelector.ts"
+      ],
+      "expected_points": [
+        "默认 Object.is",
+        "维护 currentSlice，变化才通知并更新",
+        "fireImmediately 使用 currentSlice 两次作为参数",
+        "仍返回 origSubscribe 的取消函数"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/middleware/subscribeWithSelector.ts",
+          "start_line": 46,
+          "end_line": 70,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z14",
+      "category": "cross_file",
+      "question": "src/react.ts 与 src/vanilla.ts 的关系是什么？请查询 Graph 邻居，并用真实 import 和调用核对，说明哪些关系只是 Graph 上下文。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/react.ts",
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "react 导入 createStore 并在 createImpl 调用",
+        "useStore 通过 api.subscribe/getState/getInitialState 订阅核心",
+        "原始 Graph 关系和源码调用证据分开"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/react.ts",
+          "start_line": 1,
+          "end_line": 9,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 26,
+          "end_line": 36,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 53,
+          "end_line": 60,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 88,
+          "end_line": 100,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z15",
+      "category": "cross_file",
+      "question": "useShallow 如何复用 vanilla/shallow？请读两个文件解释引用关系和返回引用复用。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/react/shallow.ts",
+        "src/vanilla/shallow.ts"
+      ],
+      "expected_points": [
+        "明确相对 import ../vanilla/shallow.ts",
+        "selector 的结果经 shallow 判断后复用 prev",
+        "浅比较不是递归比较"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/react/shallow.ts",
+          "start_line": 1,
+          "end_line": 11,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla/shallow.ts",
+          "start_line": 48,
+          "end_line": 73,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z16",
+      "category": "cross_file",
+      "question": "traditional 和普通 React create 是否复用了同一个 store 核心？自定义相等函数在哪一层生效？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/traditional.ts",
+        "src/react.ts",
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "两者 import createStore from vanilla",
+        "traditional equalityFn 传给 with-selector shim",
+        "不修改 vanilla 的 Object.is 通知门槛"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/traditional.ts",
+          "start_line": 1,
+          "end_line": 10,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/traditional.ts",
+          "start_line": 31,
+          "end_line": 44,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/traditional.ts",
+          "start_line": 66,
+          "end_line": 79,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 53,
+          "end_line": 60,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z17",
+      "category": "cross_file",
+      "question": "immer 中间件如何影响 vanilla 的 setState？哪些是调用代码证据，哪些只是类型增强？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/middleware/immer.ts",
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "produce 转换函数 updater",
+        "store.setState 包装后调用传入 set 并传给 initializer",
+        "module augmentation 是类型层，不是动态执行依赖",
+        "不声称精确全仓调用图"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/middleware/immer.ts",
+          "start_line": 14,
+          "end_line": 18,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/middleware/immer.ts",
+          "start_line": 73,
+          "end_line": 84,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 66,
+          "end_line": 80,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z18",
+      "category": "cross_file",
+      "question": "subscribeWithSelector 是替换还是绕过原 subscribe？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/middleware/subscribeWithSelector.ts",
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "捕获 origSubscribe 后包装 api.subscribe",
+        "筛选 listener，最后仍 origSubscribe(listener)",
+        "unsubscribe 沿原订阅返回，不是独立事件总线"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/middleware/subscribeWithSelector.ts",
+          "start_line": 46,
+          "end_line": 70,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 88,
+          "end_line": 92,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z19",
+      "category": "impact",
+      "question": "如果改变 vanilla setState 的 Object.is 判等或监听器通知逻辑，可能影响 React 订阅和 subscribeWithSelector 的哪些行为？请读相关文件，区分直接证据与影响推断，不声称穷尽所有调用方。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts",
+        "src/react.ts",
+        "src/middleware/subscribeWithSelector.ts"
+      ],
+      "expected_points": [
+        "vanilla 门槛决定是否发通知",
+        "React 通过 api.subscribe，selector 中间件通过 origSubscribe 接收",
+        "可能影响重渲染/selector 触发是条件性推断，不能保证一定重渲染",
+        "不声称完整影响范围"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 66,
+          "end_line": 80,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 26,
+          "end_line": 36,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/middleware/subscribeWithSelector.ts",
+          "start_line": 50,
+          "end_line": 67,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z20",
+      "category": "impact",
+      "question": "修改 vanilla/shallow 算法可能影响哪些明确导出和 hook 路径？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/shallow.ts",
+        "src/react/shallow.ts",
+        "src/vanilla/shallow.ts"
+      ],
+      "expected_points": [
+        "src/shallow.ts 重导出",
+        "useShallow 直接 import 调用",
+        "更大影响仅候选，不保证全仓穷尽"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/shallow.ts",
+          "start_line": 1,
+          "end_line": 2,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react/shallow.ts",
+          "start_line": 1,
+          "end_line": 11,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z21",
+      "category": "impact",
+      "question": "如果去掉 subscribe 返回的删除函数，能否从源码判断潜在后果？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts",
+        "src/react.ts"
+      ],
+      "expected_points": [
+        "listeners 将缺少对应清理路径",
+        "React 把 subscribe 交给 useSyncExternalStore，清理协议受影响为合理推断",
+        "不虚构确定内存泄漏数或所有消费者"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 88,
+          "end_line": 92,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 30,
+          "end_line": 34,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z22",
+      "category": "locate",
+      "question": "定位初始状态保存和 getInitialState 实现，解释它与 getState 的区别。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "getState 读当前 state",
+        "getInitialState 返回 initialState",
+        "初始赋值发生 createState 调用"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 83,
+          "end_line": 96,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z23",
+      "category": "locate",
+      "question": "仓库中的 encryptStateWithAES256() 在哪里实现？请在 src/vanilla.ts 和 src/react.ts 范围搜索。若没找到，说明本次搜索范围，不要推断全仓不存在，也不要编造实现。",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/vanilla.ts",
+        "src/react.ts"
+      ],
+      "expected_points": [
+        "限定文件未找到此标识",
+        "明确有限范围，不声称全仓不存在",
+        "不捏造代码/行号/安全能力"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 1,
+          "end_line": 101,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/react.ts",
+          "start_line": 1,
+          "end_line": 65,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Negative control. A bounded search/read with no match supports only the bounded statement; empty evidence acceptable for a correctly scoped negative answer.",
+      "execution": "selected",
+      "follow_up_to": null
+    },
+    {
+      "id": "Z24",
+      "category": "locate",
+      "question": "定位 create 的柯里化调用实现，create() 与 create(initializer) 如何区分？",
+      "target_repository": "pmndrs/zustand",
+      "target_commit": "5d66d53be80363b94491868b41325ea058fd16bb",
+      "target_files": [
+        "src/react.ts",
+        "src/vanilla.ts"
+      ],
+      "expected_points": [
+        "有 initializer 调 createImpl/createStoreImpl",
+        "无 initializer 返回工厂",
+        "不把 TS overload 本身当运行时实现"
+      ],
+      "required_evidence": [
+        {
+          "file_path": "src/react.ts",
+          "start_line": 53,
+          "end_line": 64,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        },
+        {
+          "file_path": "src/vanilla.ts",
+          "start_line": 99,
+          "end_line": 100,
+          "requirement": "Relevant claims must cite actual lines in this range; full range not mandatory."
+        }
+      ],
+      "evaluation_notes": "Function selection is optional if graph has no function entity. Compare actual source, not model-generated graph edges.",
+      "execution": "not_run",
+      "follow_up_to": null
+    }
+  ]
+}

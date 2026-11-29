@@ -1,0 +1,150 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  font-size: 12px;
+  color: var(--atlas-text);
+}
+.heading,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panel button {
+  border: 1px solid var(--atlas-border);
+  background: var(--atlas-surface);
+  border-radius: 5px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.panel button:focus-visible,
+.panel textarea:focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 2px;
+}
+.note,
+.context,
+.panel small {
+  color: var(--atlas-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.context {
+  border-bottom: 1px solid var(--atlas-border);
+  padding-bottom: 9px;
+}
+.messages {
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.message {
+  border-bottom: 1px solid var(--atlas-border);
+  padding: 10px 0;
+}
+.message p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+.evidence {
+  background: var(--atlas-selected-bg);
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.evidence summary {
+  cursor: pointer;
+  font-size: 11px;
+}
+.evidence pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+.evidence a {
+  color: var(--atlas-accent);
+  display: block;
+  margin-bottom: 8px;
+}
+.timeline {
+  padding-left: 15px;
+  color: var(--atlas-accent);
+  font-size: 11px;
+  max-height: 110px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.timeline small {
+  display: block;
+}
+.panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.panel textarea {
+  resize: vertical;
+  min-height: 76px;
+  max-height: 200px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 6px;
+  background: var(--atlas-surface);
+  color: var(--atlas-text);
+  padding: 8px;
+  width: 100%;
+}
+.error {
+  color: var(--atlas-error);
+  background: var(--atlas-error-bg);
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--atlas-border);
+  padding: 8px;
+  gap: 6px;
+}
+.tabs button {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  padding: 7px 10px;
+  cursor: pointer;
+  color: var(--atlas-muted);
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--atlas-selected-bg);
+  color: var(--atlas-accent);
+}
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.content > aside {
+  height: 100%;
+  border-left: 0;
+}
+.content[hidden] {
+  display: none;
+}
